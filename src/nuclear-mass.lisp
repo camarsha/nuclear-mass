@@ -1,7 +1,6 @@
 ;;;; nuclear-mass.lisp
 (in-package #:nuclear-mass)
 
-(defparameter *default-mass-function* #'get-atomic-mass)
 
 (declaim (inline atomic-units->mev))
 (defun atomic-units->mev (u)
@@ -130,6 +129,8 @@ an instance of the MEASUREMENT class."
     (values (value mass)
 	    (uncertainty mass))))
 
+(defparameter *default-mass-function* #'get-atomic-mass)
+
 (defun q-value (nuclei-in nuclei-out &key (mass-function *default-mass-function*))
   "Calculate the q-value in keV according to a :mass-function. Default is nuclear mass."
   (let ((initial 0d0)
@@ -210,6 +211,14 @@ See Iliadis Eq. 4.107"
     (:lifetime (/ +h-bar+ value))
     (:half-life (/ +h-bar+
 		   (/ value (log 2))))))
+
+(defun half-life->lifetime (half-life)
+  "Convert half-life to lifetime."
+  (/ half-life (log 2)))
+
+(defun lifetime->half-life (lifetime)
+  "Convert lifetime to half-life."
+  (* lifetime (log 2)))
 
 (defun gamow-factor (projectile target energy)
   "Eq. 3.71 and Eq. 3.75 in Iliadis. Energy in MeV."
