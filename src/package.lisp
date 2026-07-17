@@ -11,7 +11,7 @@
    :*mass-table*
    :+electron-mass+
    :+atomic-units->mev+
-   :+hbar+
+   :+h-bar+
    :mev->atomic-units
    :atomic-units->mev
    :electron-binding-energy
@@ -66,4 +66,6 @@
    :cross-section->s-factor
    :add-nuclei
    :lifetime->half-life
-   :half-life->lifetime))
+   :half-life->lifetime
+   :line-width
+   :weisskopf-estimate))

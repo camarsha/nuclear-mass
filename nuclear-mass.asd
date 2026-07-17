@@ -33,4 +33,5 @@
 			     (:file "nuclear-mass")
 			     (:file "ensdf-scrap")
 			     (:file "ensdf")
-			     (:file "ensdf-gammas")))))
+			     (:file "ensdf-gammas")
+			     (:file "calculations")))))
