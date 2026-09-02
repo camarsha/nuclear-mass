@@ -68,4 +68,5 @@
    :lifetime->half-life
    :half-life->lifetime
    :line-width
-   :weisskopf-estimate))
+   :weisskopf-estimate
+   :bombarding->excitation-energy))

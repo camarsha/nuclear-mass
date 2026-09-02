@@ -462,6 +462,8 @@
         {
             "year": "2026",
             "files": [
+                "ensdf_260901.zip",
+                "ensdf_260805.zip",
                 "ensdf_260707.zip",
                 "ensdf_260601.zip",
                 "ensdf_260501.zip",
@@ -475,7 +477,7 @@
     "latest": {
         "year": "2026",
         "files": [
-            "ensdf_260707.zip"
+            "ensdf_260901.zip"
         ]
     }
 }
