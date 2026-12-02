@@ -38,6 +38,7 @@
    :with-atomic-masses
    :find-levels
    :find-states-near-resonance
+   :mass26
    :mass20
    :mass16
    :mass12
