@@ -53,6 +53,26 @@ See Iliadis Eq. 4.107"
 	(m-1 (funcall mass-function target)))
     (/ (* m-0 m-1) (+ m-0 m-1))))
 
+(defmacro define-com-coversion (base-name projectile)
+  "Macro to define com to lab and lab to com conversion functions
+for a specific projectile."
+  `(progn
+     (defun ,(intern (string-upcase
+		      (str:concat (string base-name) "-lab->com")))
+	 (target energy &key (mass-function *default-mass-function*))
+       (let ((proj (funcall mass-function ,(string projectile)))
+	     (targ (funcall mass-function target)))
+	 (* energy (/ targ (+ proj targ)))))
+     (defun ,(intern (string-upcase
+		      (str:concat (string base-name) "-com->lab")))
+	 (target energy &key (mass-function *default-mass-function*))
+       (let ((proj (funcall mass-function ,(string projectile)))
+	     (targ (funcall mass-function target)))
+	 (* energy (/ (+ proj targ) targ))))))
+
+(define-com-coversion p-g 1h)
+(define-com-coversion a-g 4he)
+
 
 (defun nuclear-radius (r0 projectile target &key (mass-function *default-mass-function*))
   (let ((m-0 (funcall mass-function projectile))

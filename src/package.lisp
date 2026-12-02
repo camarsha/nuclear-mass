@@ -69,4 +69,9 @@
    :half-life->lifetime
    :line-width
    :weisskopf-estimate
-   :bombarding->excitation-energy))
+   :bombarding->excitation-energy
+   :define-com-conversion
+   :p-g-lab->com
+   :p-g-com->lab
+   :a-g-com->lab
+   :a-g-lab->com))

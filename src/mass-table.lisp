@@ -38,7 +38,7 @@
 
 
 (defparameter *mass-table-path*
-  (package-path "./mass-eval/" "mass20.csv")
+  (package-path "./mass-eval/" "mass26.csv")
   "Path to the mass csv file.")
 
 (defparameter *mass-table* (load-mass-table *mass-table-path*)
@@ -59,6 +59,7 @@
       `(let ((*mass-table* ,mass-table))
 	 ,@body)))
 
+(define-mass-table mass26 "mass26.csv")
 (define-mass-table mass20 "mass20.csv")
 (define-mass-table mass16 "mass16.csv")
 (define-mass-table mass12 "mass12.csv")
